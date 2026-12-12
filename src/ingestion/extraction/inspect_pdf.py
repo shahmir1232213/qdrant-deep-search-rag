@@ -1,14 +1,13 @@
-from pathlib import Path
 import sys
 
 from pypdf import PdfReader
 
+from src.paths import PDF_DIR
+
 
 sys.stdout.reconfigure(encoding="utf-8")
-project_root = Path(__file__).resolve().parents[2]
-pdf_dir = project_root / "data/raw/pdfs"
 
-for pdf_path in sorted(pdf_dir.glob("*.pdf")):
+for pdf_path in sorted(PDF_DIR.glob("*.pdf")):
     reader = PdfReader(pdf_path)
     print(f"PDF: {pdf_path.name}")
     print(f"Pages: {len(reader.pages)}")

@@ -67,7 +67,14 @@ TABLES: dict[str, list[list[TableSpec]]] = {
 def clean(text: str) -> str:
     text = " ".join(text.split()).replace("", "•")
     text = re.sub(r"(?<=\w)\s*-\s+(?=\w)", "-", text)
+    text = re.sub(r"(?<=\w)\s+-(?=\w)", "-", text)
     text = re.sub(r"(?<=\d)\s*–\s*(?=\d)", "–", text)
+    for broken, fixed in {
+        "undergr aduate": "undergraduate",
+        "staff rost er": "staff roster",
+        "fie lds": "fields",
+    }.items():
+        text = text.replace(broken, fixed)
     return text
 
 
