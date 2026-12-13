@@ -1,5 +1,20 @@
 ﻿# PDF scripts
 
+## Start Qdrant
+
+With Docker Desktop running, start Qdrant from the project root:
+
+```powershell
+docker compose up -d
+```
+
+Open `http://127.0.0.1:6333/dashboard`. Qdrant stores its data in the named
+`qdrant_storage` Docker volume, so it remains available after a restart.
+On a fresh setup, run the upload command below to add the PDF chunks.
+If an older Qdrant container is already using port 6333, stop it first.
+
+## Run the scripts
+
 Run these commands from the project root:
 
 ```powershell
