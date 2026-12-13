@@ -14,7 +14,22 @@ Run these commands from the project root:
 
 # Embed and upload the existing chunks to Qdrant.
 .\.venv\Scripts\python.exe -m src.ingestion.upload_chunks
+
+# Search the uploaded chunks using dense vectors.
+.\.venv\Scripts\python.exe -m src.retrieval.search_dense "What are the admission eligibility requirements?" --limit 3
 ```
+
+## Verify HNSW search
+
+With Qdrant running, check the HNSW search count for the MAJU collection:
+
+```powershell
+.\.venv\Scripts\python.exe -c "import json,urllib.request; d=json.load(urllib.request.urlopen('http://127.0.0.1:6333/telemetry?details_level=5'))['result']; c=next(x for x in d['collections']['collections'] if x['id']=='maju_chunks_bge_small_v1'); print('HNSW searches:', sum(v.get('unfiltered_hnsw',{}).get('count',0) for s in c['shards'][0]['local']['segments'] for v in s['vector_index_searches']))"
+```
+
+Run the dense search command above, then run this count command again. If the
+count increases by one, Qdrant used HNSW for that search. Avoid other searches
+between the two checks.
 
 To view the 218 chunk points in Qdrant's Graph tab, open the
 `maju_chunks_bge_small_v1` collection and enter:
